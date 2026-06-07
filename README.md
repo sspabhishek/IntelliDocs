@@ -84,7 +84,7 @@ ollama pull nomic-embed-text    # Embedding model (~270 MB)
 pip install chromadb
 
 # 3. Clone and install
-git clone <your-repo-url> intellidocs
+git clone https://github.com/sspabhishek/IntelliDocs.git
 cd intellidocs
 
 cd backend && npm install       # Backend dependencies
