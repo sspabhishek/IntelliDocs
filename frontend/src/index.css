@@ -1,0 +1,27 @@
+/* FIX (Bug #5): Replaced Vite's default boilerplate CSS.
+ *
+ * The original file set #root to a centered 1126px-wide container with
+ * a white/light background, text-align:center, and inline borders. This
+ * completely broke the RAG app's full-viewport dark layout because:
+ *   - max-width: 1126px prevented the app from filling the screen
+ *   - text-align: center misaligned all chat content
+ *   - Light-mode colors (--bg: #fff) clashed with the dark theme (#0d0f12)
+ *   - The :root font-size of 18px overrode the app's 14px body font
+ *
+ * Replaced with a minimal reset that supports the inline-styled dark UI.
+ */
+
+/* Minimal reset — the RAG app handles all styling via inline styles in App.jsx */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}

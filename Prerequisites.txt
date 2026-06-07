@@ -1,0 +1,70 @@
+#backend setup
+
+# 1. Install Ollama from https://ollama.com
+# 2. Pull the models you need
+ollama pull gemma3
+ollama pull nomic-embed-text   # for embeddings
+
+# 3. Install Python (ChromaDB needs it)
+pip install chromadb
+
+# 4. Create backend
+mkdir rag-local && cd rag-local
+mkdir backend && cd backend
+npm init -y
+npm install express cors axios multer pdf-parse chromadb uuid dotenv
+
+
+#frontend setup
+
+# From rag-local/
+npm create vite@latest frontend -- --template react
+cd frontend
+npm install
+# Copy RAGKnowledgeBase.jsx into src/App.jsx (replace everything)
+npm run dev
+
+# What is ingest.js and Why we use here
+
+What is ingest.js?
+It's an optional standalone script you can run from the terminal to bulk-ingest PDFs directly — without going through the UI. Useful when you want to load many PDFs at once into ChromaDB quickly.
+Think of it like:
+
+server.js → handles uploads from the browser
+ingest.js → handles uploads from the terminal (batch mode)
+
+
+# How to use it?
+
+# Make sure Ollama + ChromaDB are running first, then:
+
+# Single PDF
+node ingest.js ./myfile.pdf
+
+# Entire folder of PDFs
+node ingest.js ./docs/
+
+# Output will look like:
+# 📄 Ingesting: resume.pdf
+#    → 42 chunks created
+#    → embedded 42/42 chunks
+#    ✅ Done: resume.pdf
+# 🎉 All done!
+
+
+
+
+# Terminal 1 — Ollama (LLM server)
+ollama serve
+
+# Terminal 2 — ChromaDB (vector database)
+chroma run --path ./chroma_db
+
+# Terminal 3 — Node backend
+cd backend
+node server.js
+
+# Terminal 4 — React frontend
+cd frontend
+npm run dev
+# Opens at http://localhost:5173

@@ -1,0 +1,13 @@
+/* FIX (Bug #5): Cleared Vite's default boilerplate CSS.
+ *
+ * The original file contained Vite's starter styles (.counter, .hero, #center,
+ * #next-steps, etc.) that were leftover from the scaffolded template.
+ * These styles conflicted with the RAG app's inline dark-themed layout because:
+ *   - #center set its own flex layout competing with the chat layout
+ *   - .hero/.counter styles were completely unused
+ *   - They added unnecessary CSS weight to the bundle
+ *
+ * The RAG app uses inline styles exclusively (defined in App.jsx), so this
+ * file is now intentionally empty. Keeping it imported avoids breaking the
+ * import statement in main.jsx if it references App.css.
+ */
